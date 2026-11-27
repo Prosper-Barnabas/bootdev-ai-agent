@@ -5,8 +5,6 @@ from openai import OpenAI
 
 
 def main():
-    print("Hello from ai-agent!")
-
     load_dotenv()
     api_key = os.environ.get("OPENROUTER_API_KEY")
 
@@ -27,6 +25,12 @@ def main():
             }
         ],
     )
+
+    if response.usage is None:
+        raise RuntimeError("Failed to get the token usage")
+
+    print(f"Prompt tokens: {response.usage.prompt_tokens}")
+    print(f"Response tokens: {response.usage.completion_tokens}")
     print(response.choices[0].message.content)
 
 
